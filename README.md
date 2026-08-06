@@ -207,10 +207,9 @@ Generate a token from: <https://www.vynix.in/mcp>
 
 ## Troubleshooting
 
-- `Not configured` error: set `VYNIX_API_TOKEN` or both `VYNIX_API_EMAIL` and `VYNIX_API_PASSWORD`.
-- `401` errors: regenerate token and verify API URL.
-- No tools listed: confirm the MCP config key (`mcpServers` vs `servers`) for your client.
-- Hosted mode not reachable: verify `VYNIX_MCP_MODE=http` and check `/health`.
+See the [MCP troubleshooting guide](docs/troubleshooting.md) for symptom → cause → fix entries,
+Claude Desktop and Gemini configuration examples, authentication checks, and hosted HTTP
+diagnostics.
 
 ## FAQ
 
