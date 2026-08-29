@@ -69,12 +69,13 @@
     "start": "node dist/index.js",
     "dev": "tsx watch src/index.ts",
     "smoke": "npm run build && node scripts/smoke.mjs",
+    "e2e:http": "node scripts/http-e2e.mjs",
     "oauth:e2e": "node scripts/oauth-e2e.mjs",
     "test": "npm run build && node scripts/smoke.mjs",
     "validate:examples": "node scripts/validate-examples.mjs",
     "lint": "eslint .",
     "format": "prettier --write \"src/**/*.ts\"",
-    "check": "npm run lint && npm run typecheck && npm run test && npm run validate:examples"
+    "check": "npm run lint && npm run typecheck && npm run test && npm run e2e:http && npm run validate:examples"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.12.0",
