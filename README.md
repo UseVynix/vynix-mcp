@@ -123,23 +123,46 @@ Use `~/.cursor/mcp.json`.
 }
 ```
 
-### VS Code
+### VS Code with GitHub Copilot
 
-Use `.vscode/mcp.json` with top-level `servers`:
+1. Install Node.js 18 or later where the Copilot session runs. In [Vynix](https://www.vynix.in/mcp), create an API token and make it available to that host as the `VYNIX_API_TOKEN` environment variable. Keep the token out of JSON files and source control.
+2. In VS Code, start a chat with the **Copilot** harness. Open the Command Palette, run **Chat: Open Customizations**, choose **MCP Servers → Add Server**, and select **Global → Copilot Global**. The native file is `$COPILOT_HOME/mcp-config.json`, or `~/.copilot/mcp-config.json` if `COPILOT_HOME` is unset.
+3. Add the `vynix` entry below to the file’s existing `mcpServers` object. Keep any other server entries. The example enables just one read-only tool so you can check the connection before enabling more.
 
 ```json
 {
-  "servers": {
+  "mcpServers": {
     "vynix": {
+      "type": "stdio",
       "command": "npx",
       "args": ["-y", "@usevynix/mcp-server"],
       "env": {
-        "VYNIX_API_TOKEN": "PASTE_YOUR_TOKEN_HERE"
-      }
+        "VYNIX_API_TOKEN": "${VYNIX_API_TOKEN}"
+      },
+      "tools": ["list_projects"]
     }
   }
 }
 ```
+
+4. Open a new Copilot chat and ask: **“Use Vynix’s `list_projects` tool to show my projects.”** Approve the read-only call if prompted. A returned project list, even if empty, confirms the connection. After it works, add only the [Vynix tool names](./docs/tools.md) you need to the `tools` array. For example, add `list_annotations` to browse project feedback.
+
+#### Set the token on Windows
+
+If you use PowerShell, close all VS Code windows first, then run this from your project folder. The token is entered at a hidden prompt and is set only for the current PowerShell process and programs it launches.
+
+```powershell
+$env:VYNIX_API_TOKEN = [System.Net.NetworkCredential]::new('', (Read-Host 'Vynix API token' -AsSecureString)).Password
+code .
+```
+
+If Copilot runs in WSL, over SSH, or in a Dev Container, provide the token and Node.js on that host. Setting the variable on your Windows desktop alone won’t configure the remote session.
+
+#### Already using `.vscode/mcp.json`?
+
+You don’t need to remove a working setup. VS Code can forward eligible existing entries to Copilot, but `servers` and `${input:...}` are not the native Copilot format. If the server doesn’t appear in Copilot, move its entry to Copilot Global, use `mcpServers`, and switch the token to the `${VYNIX_API_TOKEN}` reference above. Avoid keeping two entries for Vynix in the same session.
+
+See [Microsoft’s MCP configuration reference](https://code.visualstudio.com/docs/agents/reference/mcp-configuration) for configuration locations, forwarding, and migration.
 
 ### Windsurf
 
