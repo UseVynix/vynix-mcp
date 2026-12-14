@@ -2,7 +2,7 @@
   "mcpServers": {
     "vynix": {
       "command": "npx",
-      "args": ["-y", "@usevynix/mcp-server@1.0.0"],
+      "args": ["-y", "@usevynix/mcp-server@1.0.1"],
       "env": {
         "VYNIX_API_TOKEN": "${VYNIX_API_TOKEN}"
       }

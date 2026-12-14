@@ -4,6 +4,10 @@
 
 - No unreleased changes yet.
 
+## 1.0.1
+
+- Updated the MCP SDK, Express, Zod, and runtime dependencies for security fixes.
+
 ## 1.0.0 - 2026-08-06
 
 - Added MCP resources for server metadata, tool/prompt catalogs, workflow starters, project summaries, and annotation briefs.
